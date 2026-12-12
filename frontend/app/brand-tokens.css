@@ -1,0 +1,28 @@
+/* PayInspect AI design tokens v1.0 */
+:root{
+  --pi-black:#000000; --pi-white:#FFFFFF;
+  --pi-bg:#FFFFFF; --pi-fg:#000000;
+  --pi-surface:#FAFAFA; --pi-border:#E5E5E5; --pi-muted:#595959;
+  --pi-font-brand:"Manrope",system-ui,sans-serif;
+  --pi-font-ui:"Inter",system-ui,sans-serif;
+  --pi-font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --pi-radius-sm:6px; --pi-radius-md:10px; --pi-radius-lg:16px;
+  --pi-logo-min-width:120px; --pi-symbol-min-height:16px;
+  --pi-status-pass:#0A7A3D; --pi-status-fail:#C00000; --pi-status-warn:#8A5A00;
+}
+:root[data-theme="dark"]{--pi-bg:#000000;--pi-fg:#FFFFFF;--pi-surface:#0A0A0A;--pi-border:#262626;--pi-muted:#A3A3A3;
+  --pi-status-pass:#3DDC84;--pi-status-fail:#FF6B6B;--pi-status-warn:#F5B84A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pi-bg:#000;--pi-fg:#fff;--pi-surface:#0A0A0A;--pi-border:#262626;--pi-muted:#A3A3A3;--pi-status-pass:#3DDC84;--pi-status-fail:#FF6B6B;--pi-status-warn:#F5B84A}}
+/* Logo swap helper: <img class="pi-logo-light"> + <img class="pi-logo-dark"> */
+.pi-logo-dark{display:none}
+:root[data-theme="dark"] .pi-logo-light{display:none}:root[data-theme="dark"] .pi-logo-dark{display:inline}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pi-logo-light{display:none}:root:not([data-theme="light"]) .pi-logo-dark{display:inline}}
+.pi-h1{font:800 40px/44px var(--pi-font-brand);letter-spacing:-.02em}
+.pi-h2{font:700 28px/34px var(--pi-font-brand);letter-spacing:-.015em}
+.pi-h3{font:600 20px/28px var(--pi-font-brand)}
+.pi-body{font:400 16px/26px var(--pi-font-ui)}
+.pi-label{font:500 12px/16px var(--pi-font-ui);letter-spacing:.02em}
+.pi-code{font:400 13px/20px var(--pi-font-mono);font-variant-numeric:tabular-nums}
+
+/* Existing application variables consume the supplied PI token system. */
+:root{--bg:var(--pi-bg);--surface:var(--pi-surface);--text:var(--pi-fg);--muted:var(--pi-muted);--subtle:#8a8a8a;--line:var(--pi-border);--green:var(--pi-status-pass);--red:var(--pi-status-fail);--amber:var(--pi-status-warn);--blue:#3159a8;--navy:#111111;--font-brand:var(--font-manrope),Manrope,system-ui,sans-serif;--font-ui:var(--font-inter),Inter,system-ui,sans-serif;--font-mono:var(--font-jetbrains),"JetBrains Mono",ui-monospace,monospace}
