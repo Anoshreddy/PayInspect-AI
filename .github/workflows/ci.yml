@@ -26,10 +26,21 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    env:
+      PYTHONPATH: ${{ github.workspace }}/backend
+      DATABASE_URL: sqlite:///./ci-test.db
+      ALLOW_SQLITE: "true"
+      PAYMENT_PROVIDER: mock
+      AI_AGENT_ENABLED: "false"
+      PLAYWRIGHT_ENABLED: "false"
+      RUN_AI: "0"
+      RUN_E2E: "0"
+      RUN_UI: "0"
+      RUN_BRAND_UI: "0"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: pytest -q
+      - run: python -m pytest -q
